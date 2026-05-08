@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Astronomi</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#050816;
+    color:white;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    width:420px;
+    background:#10182b;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 20px black;
+}
+
+h1{
+    text-align:center;
+}
+
+.ai-foto{
+width:150px;
+height:150px;
+border-radius:50%;
+margin:20px auto;
+border:4px solid white;
+
+background-image:url("https://i.ibb.co/QvJWP95V/Screenshot-2026-04-26-21-25-49-664-com-whatsapp.jpg");
+
+background-size:cover;
+background-position:center;
+}
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+
+#chat{
+    height:300px;
+    overflow-y:auto;
+    background:#000814;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#00c3ff;
+    color:white;
+    font-weight:bold;
+}
+
+.user{
+    color:#00bfff;
+    margin:5px 0;
+}
+
+.ai{
+    color:#00ff88;
+    margin:5px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>AI Astronomi 🤖</h1>
+
+<!-- FOTO KAMU -->
+<div class="ai-foto"></div>
+
+<div id="chat"></div>
+
+<div class="input-box">
+<input type="text" id="input" placeholder="Tanya astronomi atau matematika">
+<button onclick="kirim()">Kirim</button>
+</div>
+
+</div>
+
+<script>
+
+function kirim(){
+
+    let input = document.getElementById("input");
+    let chat = document.getElementById("chat");
+
+    let pesan = input.value.toLowerCase();
+
+    if(pesan == "") return;
+
+    chat.innerHTML += `
+    <div class="user">
+    Kamu: ${pesan}
+    </div>`;
+
+    let jawaban = "";
+
+    try{
+
+        // =====================
+        // MATEMATIKA
+        // =====================
+
+        if(
+            pesan.includes("+") ||
+            pesan.includes("-") ||
+            pesan.includes("*") ||
+            pesan.includes("/") ||
+            pesan.includes("%")
+        ){
+
+            let hasil = eval(pesan);
+
+            jawaban = "Hasilnya " + hasil + " 😎";
+        }
+
+        // =====================
+        // ASTRONOMI
+        // =====================
+
+        else if(pesan.includes("matahari")){
+            jawaban = "Matahari adalah pusat tata surya 🌞";
+        }
+
+        else if(pesan.includes("bulan")){
+            jawaban = "Bulan adalah satelit bumi 🌕";
+        }
+
+        else if(pesan.includes("planet")){
+            jawaban = "Planet di tata surya ada 8 🌍";
+        }
+
+        else if(pesan.includes("mars")){
+            jawaban = "Mars disebut planet merah 🔴";
+        }
+
+        else if(pesan.includes("jupiter")){
+            jawaban = "Jupiter adalah planet terbesar 🪐";
+        }
+
+        else if(pesan.includes("saturnus")){
+            jawaban = "Saturnus punya cincin keren 😎";
+        }
+
+        else if(pesan.includes("galaksi")){
+            jawaban = "Kita tinggal di galaksi Bima Sakti 🌌";
+        }
+
+        else if(pesan.includes("black hole")){
+            jawaban = "Black hole punya gravitasi sangat kuat 🕳️";
+        }
+
+        else if(pesan.includes("astronot")){
+            jawaban = "Astronot adalah penjelajah luar angkasa 👨‍🚀";
+        }
+
+        else if(pesan.includes("roket")){
+            jawaban = "Roket dipakai pergi ke luar angkasa 🚀";
+        }
+
+        // =====================
+        // CHAT BIASA
+        // =====================
+
+        else if(pesan.includes("halo")){
+            jawaban = "Halo juga 😎";
+        }
+
+        else if(pesan.includes("nama")){
+            jawaban = "Aku AI Astronomi pintar 🤖";
+        }
+
+        else if(pesan.includes("apa kabar")){
+            jawaban = "Baik 😎";
+        }
+
+        else if(pesan.includes("jam")){
+            jawaban = "Jam sekarang: " + new Date().toLocaleTimeString();
+        }
+
+        else if(pesan.includes("tanggal")){
+            jawaban = "Hari ini: " + new Date().toLocaleDateString();
+        }
+
+        // =====================
+        // DEFAULT
+        // =====================
+
+        else{
+
+            let randomJawaban = [
+
+            "Aku belum ngerti 😭",
+
+            "Coba tanya astronomi atau matematika 😎",
+
+            "Pertanyaanmu aneh 😭",
+
+            "Otak AI-ku lagi loading 🚀"
+
+            ];
+
+            jawaban = randomJawaban[
+            Math.floor(Math.random()*randomJawaban.length)
+            ];
+        }
+
+    }catch{
+
+        jawaban = "Soal matematikanya salah 😭";
+
+    }
+
+    setTimeout(()=>{
+
+        chat.innerHTML += `
+        <div class="ai">
+        AI: ${jawaban}
+        </div>`;
+
+        chat.scrollTop = chat.scrollHeight;
+
+    },500);
+
+    input.value = "";
+
+}
+
+</script>
+
+</body>
+</html>
